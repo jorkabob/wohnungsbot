@@ -1,0 +1,3 @@
+kleinanzeigen-api
+python-telegram-bot
+argostranslate
