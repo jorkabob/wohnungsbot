@@ -84,7 +84,7 @@ CONFIG = {
 
     # Поиск — Osnabrück 49074
     "location": "49074",               # центр Osnabrück
-    "distance_km": 5,                  # только центр / ближайшие районы
+    "distance_km": 12,                 # весь город Osnabrück
     "max_price": 700,                  # макс. цена
     "min_rooms": 1,
     "max_rooms": None,                 # None = без ограничения
@@ -96,7 +96,7 @@ CONFIG = {
     ],
 
     # Интервал проверки (секунды)
-    "check_interval": 76,              # базовый интервал
+    "check_interval": 75,              # базовый интервал
     "jitter": 10,                      # случайный ± джиттер
 
     # Файл для хранения уже увиденных объявлений
@@ -145,19 +145,20 @@ def format_ad(ad) -> str:
     size = f"{ad.size_m2} m²" if ad.size_m2 else "?"
     loc = f"{ad.zip_code or ''} {ad.city or ''}".strip()
 
-    # Перевод заголовка и описания
-    title_ru = translate_de_to_ru(ad.title) or ad.title
+    # Перевод отключён для скорости
+    title_ru = ad.title
     desc = ad.description or ""
-    desc_ru = translate_de_to_ru(desc) if desc else ""
+    desc_ru = ""
 
     text = (
-        f"<b>{title_ru}</b>\n"
-        f"<i>{ad.title}</i>\n"
+        f"<b>{ad.title}</b>\n"
         f"💰 {price}  |  🛏 {rooms}  |  📐 {size}\n"
         f"📍 {loc}\n"
     )
-    if desc_ru:
-        text += f"\n📝 <b>Описание:</b>\n{desc_ru}\n"
+    if desc:
+        # Короткое описание на немецком (первые 400 символов)
+        short_desc = desc[:400] + ("..." if len(desc) > 400 else "")
+        text += f"\n📝 <b>Описание:</b>\n{short_desc}\n"
     text += f"\n🔗 <a href=\"{ad.url}\">Открыть объявление</a>"
     return text
 
